@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TanishaMS Portfolio | Web & AI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- ==========================================
+         CSS STYLES (Internal)
+         ========================================== -->
+    <style>
+        :root {
+            --primary: #22d3ee;
+            --secondary: #a855f7;
+            --dark: #020617;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Glassmorphism Base */
+        .glass {
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass:hover {
+            background: rgba(15, 23, 42, 0.6);
+            border-color: rgba(34, 211, 238, 0.3);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* CGPA Hover Effect */
+        .cgpa-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .cgpa-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(34, 211, 238, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .cgpa-card:hover::after { opacity: 1; }
+        .cgpa-card:hover .cgpa-value {
+            transform: scale(1.1);
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(34, 211, 238, 0.6);
+        }
+
+        /* Skill Tag Interaction */
+        .skill-tag {
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            background: rgba(34, 211, 238, 0.1);
+            border-color: var(--primary);
+            color: white;
+        }
+        .skill-level {
+            height: 2px;
+            width: 0;
+            background: var(--primary);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            transition: width 0.5s ease-out;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        .skill-tag:hover .skill-level { width: 100%; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Background Grid */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        .animate-pulse-slow { animation: pulse-slow 6s infinite; }
+
+        .typing-cursor::after {
+            content: "|";
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { color: transparent; }
+            50% { color: var(--primary); }
+        }
+    </style>
+</head>
+<body class="selection:bg-cyan-500/30 bg-grid">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-black tracking-tighter">
+                <span class="text-cyan-400">TanishaMS</span><span class="text-white/20">_</span>
+            </div>
+            <div class="hidden md:flex gap-10 text-sm font-semibold text-slate-400">
+                <a href="#home" class="hover:text-cyan-400 transition-colors">Intro</a>
+                <a href="#about" class="hover:text-cyan-400 transition-colors">Profile</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
+            </div>
+            <a href="mailto:tanishams225@gmail.com" class="px-6 py-2 rounded-lg bg-white text-slate-950 font-bold text-sm hover:bg-cyan-400 transition-all active:scale-95">
+                Let's Talk
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen pt-32 pb-20 px-6 flex flex-col items-center justify-center relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-full bg-cyan-500/5 blur-[120px] rounded-full -z-10 animate-pulse-slow"></div>
+
+        <div class="text-center max-w-5xl" data-aos="zoom-out">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full glass border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-widest uppercase">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                Available for Internship
+            </div>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-extrabold mb-8 tracking-tighter leading-none">
+                TANISHA <br> <span class="gradient-text">M S</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-400 font-mono mb-12 min-h-[1.5em]">
+                <span id="typing-text" class="typing-cursor"></span>
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <!-- UPDATED DOWNLOAD LINK -->
+                <a href="resume.pdf" download="Tanisha_MS_Resume.pdf" class="px-10 py-5 rounded-2xl bg-cyan-500 text-slate-950 font-black text-lg hover:shadow-[0_0_40px_rgba(34,211,238,0.4)] transition-all hover:-translate-y-1 inline-block">
+                    Download Resume
+                </a>
+                <div class="flex gap-4">
+                    <a href="https://www.linkedin.com/in/tanisha-m-s-b23559325" target="_blank" class="p-5 rounded-2xl glass border border-white/5 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all">
+                        <i data-lucide="linkedin" class="w-7 h-7"></i>
+                    </a>
+                    <a href="#" class="p-5 rounded-2xl glass border border-white/5 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/30 transition-all">
+                        <i data-lucide="github" class="w-7 h-7"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive About & Stats -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12">
+            
+            <!-- Bio -->
+            <div class="lg:col-span-7" data-aos="fade-right">
+                <h2 class="text-4xl font-bold mb-8">Professional <span class="text-cyan-400">Profile</span></h2>
+                <div class="space-y-6 text-lg text-slate-400 leading-relaxed">
+                    <p>
+                        Aspiring Front-End Developer & Generative AI Enthusiast with hands-on experience building interactive websites. Currently an ISE Undergraduate at <span class="text-white font-semibold">Atria Institute of Technology</span>.
+                    </p>
+                    <p>
+                        I focus on the intersection of <span class="text-purple-400">Intuitive UI Design</span> and <span class="text-cyan-400">Real-time AI Feedback Systems</span>. Passionate about creating seamless digital experiences that leverage modern technology.
+                    </p>
+                </div>
+
+                <!-- Hoverable Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 mt-12">
+                    <div class="p-8 rounded-3xl glass cgpa-card group">
+                        <div class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">Academic CGPA</div>
+                        <div class="text-4xl font-black text-white cgpa-value transition-all duration-500">8.17</div>
+                        <div class="mt-4 text-[10px] text-cyan-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Distinction Grade</div>
+                    </div>
+                    <div class="p-8 rounded-3xl glass group">
+                        <div class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-2">Projects</div>
+                        <div class="text-4xl font-black text-white group-hover:text-purple-400 transition-colors">03+</div>
+                        <div class="mt-4 text-[10px] text-purple-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity">Full Stack & IoT</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Timeline -->
+            <div class="lg:col-span-5 space-y-6" data-aos="fade-left">
+                <div class="p-8 rounded-3xl glass relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="graduation-cap" class="w-12 h-12 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xs font-bold text-cyan-400 mb-2 uppercase">2023 - 2027</h3>
+                    <h4 class="text-xl font-bold text-white">B.E. in ISE</h4>
+                    <p class="text-slate-400 text-sm">Atria Institute of Technology, Bangalore</p>
+                    <p class="text-cyan-400 text-xs font-bold mt-2">CGPA: 8.17</p>
+                </div>
+                <div class="p-8 rounded-3xl glass relative overflow-hidden group">
+                    <h3 class="text-xs font-bold text-slate-500 mb-2 uppercase">Class XII | 2023</h3>
+                    <h4 class="text-xl font-bold text-white">St. Francis PU College</h4>
+                    <p class="text-slate-400 text-sm italic">Achieved 84.5% Score</p>
+                </div>
+                <div class="p-8 rounded-3xl glass relative overflow-hidden group">
+                    <h3 class="text-xs font-bold text-slate-500 mb-2 uppercase">Class X | 2021</h3>
+                    <h4 class="text-xl font-bold text-white">Anand Shiksha Kendra</h4>
+                    <p class="text-slate-400 text-sm italic">Achieved 85.2% Score</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tech Stack Section -->
+    <section id="skills" class="py-24 px-6 bg-slate-900/20">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <h2 class="text-5xl font-black mb-4 uppercase tracking-tighter">Technical <span class="text-cyan-400">Skills</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Group 1: Languages -->
+                <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-sm font-bold text-slate-500 uppercase tracking-[0.2em] ml-2">Languages</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">C <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">C++ <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">Java <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">Python <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono text-cyan-400">JavaScript <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">HTML/CSS <div class="skill-level"></div></div>
+                    </div>
+                </div>
+
+                <!-- Group 2: Web & AI Tools -->
+                <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-sm font-bold text-slate-500 uppercase tracking-[0.2em] ml-2">Web & AI Ecosystem</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">PHP <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">SQL <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono text-purple-400">OpenAI <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono text-purple-400">Google Gemini <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">XAMPP <div class="skill-level"></div></div>
+                    </div>
+                </div>
+
+                <!-- Group 3: AI/ML & Cloud -->
+                <div class="space-y-4" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-sm font-bold text-slate-500 uppercase tracking-[0.2em] ml-2">Frameworks & Tools</h3>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">TensorFlow <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">scikit-learn <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">Pandas <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">NumPy <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">Git/GitHub <div class="skill-level"></div></div>
+                        <div class="skill-tag px-5 py-3 rounded-xl glass text-sm font-mono">Figma <div class="skill-level"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8" data-aos="fade-up">
+                <div>
+                    <h2 class="text-5xl font-black mb-4">Engineering <span class="text-cyan-400">Solutions</span></h2>
+                    <p class="text-slate-500 max-w-lg">A showcase of systems ranging from physical security to AI tutoring.</p>
+                </div>
+                <div class="flex items-center gap-4 text-slate-500 font-mono text-sm">
+                    <span class="w-12 h-1 bg-white/10 rounded-full overflow-hidden">
+                        <span class="block h-full bg-cyan-400 w-2/3"></span>
+                    </span>
+                    Explore Works
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group relative p-8 rounded-[32px] glass flex flex-col h-full border border-white/5 hover:border-cyan-500/50" data-aos="fade-up">
+                    <div class="mb-8 w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="activity" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Smart Security Sensor</h3>
+                    <p class="text-slate-400 text-sm mb-8 leading-relaxed">IoT-based home security system utilizing Arduino for real-time intrusion detection and environment monitoring.</p>
+                    <div class="mt-auto flex flex-wrap gap-2 pt-6 border-t border-white/5">
+                        <span class="text-[10px] font-bold text-slate-500 bg-white/5 px-2 py-1 rounded">ARDUINO</span>
+                        <span class="text-[10px] font-bold text-slate-500 bg-white/5 px-2 py-1 rounded">IoT</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group relative p-8 rounded-[32px] glass flex flex-col h-full border border-white/5 hover:border-purple-500/50" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mb-8 w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="key" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Car Rental Website</h3>
+                    <p class="text-slate-400 text-sm mb-8 leading-relaxed">Full-stack booking ecosystem with customer portals, rent history tracking, and employee management tools.</p>
+                    <div class="mt-auto flex flex-wrap gap-2 pt-6 border-t border-white/5">
+                        <span class="text-[10px] font-bold text-slate-500 bg-white/5 px-2 py-1 rounded">PHP</span>
+                        <span class="text-[10px] font-bold text-slate-500 bg-white/5 px-2 py-1 rounded">MYSQL</span>
+                        <span class="text-[10px] font-bold text-slate-500 bg-white/5 px-2 py-1 rounded">BOOTSTRAP</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group relative p-8 rounded-[32px] glass flex flex-col h-full border border-cyan-500/30 hover:shadow-[0_0_50px_rgba(34,211,238,0.1)]" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute -top-3 -right-3 px-4 py-1 bg-cyan-500 text-slate-950 font-black text-[10px] rounded-full uppercase tracking-tighter">AI Focus</div>
+                    <div class="mb-8 w-14 h-14 rounded-2xl bg-cyan-400/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                        <i data-lucide="brain" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Public Speaking Tutor</h3>
+                    <p class="text-slate-400 text-sm mb-8 leading-relaxed">AI-driven platform analyzing eye contact and gestures in real-time to provide feedback on speaking performance.</p>
+                    <div class="mt-auto flex flex-wrap gap-2 pt-6 border-t border-white/5">
+                        <span class="text-[10px] font-bold text-cyan-400 bg-cyan-400/5 px-2 py-1 rounded">MEDIAPIPE</span>
+                        <span class="text-[10px] font-bold text-cyan-400 bg-cyan-400/5 px-2 py-1 rounded">PYTHON</span>
+                        <span class="text-[10px] font-bold text-cyan-400 bg-cyan-400/5 px-2 py-1 rounded">FASTAPI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Contact -->
+    <footer class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div>
+                <h2 class="text-3xl font-black mb-2 tracking-tighter">TanishaMS Portfolio</h2>
+                <p class="text-slate-500 text-sm font-mono">Bangalore, India • ISE Undergraduate</p>
+            </div>
+            
+            <div class="flex gap-8">
+                <a href="mailto:tanishams225@gmail.com" class="text-slate-400 hover:text-white transition-colors flex items-center gap-2">
+                    <i data-lucide="mail" class="w-5 h-5"></i> Email
+                </a>
+                <a href="https://www.linkedin.com/in/tanisha-m-s-b23559325" class="text-slate-400 hover:text-white transition-colors flex items-center gap-2">
+                    <i data-lucide="linkedin" class="w-5 h-5"></i> LinkedIn
+                </a>
+            </div>
+
+            <div class="text-xs text-slate-600 font-mono">
+                Built with Code & AI &copy; 2025
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC (Internal)
+         ========================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Initialize AOS (Animate on Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            mirror: false
+        });
+
+        // Typing Effect Logic
+        const roles = [
+            "ISE Undergraduate @ Atria Institute of Technology",
+            "Aspiring Web Developer",
+            "Generative AI Enthusiast",
+            "AI & ML Intern"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function type() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingEl.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                typeSpeed = 2500; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // Start typing on load
+        window.addEventListener('load', () => {
+            type();
+        });
+    </script>
+</body>
+</html>
